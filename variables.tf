@@ -24,11 +24,19 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.subscription_template_deployments : (
+        can(regex("^([a-zA-Z0-9-._\\(\\)]){1,}?$", v.name))
+      )
+    ])
+    error_message = "[from validate.TemplateDeploymentName: must match ^([a-zA-Z0-9-._\\(\\)]){1,}?$]"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.subscription_template_deployments : (
         v.tags == null || (length(v.tags) <= 50)
       )
     ])
     error_message = "[from tags.Validate: invalid when len(value) > 50]"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
