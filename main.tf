@@ -8,5 +8,15 @@ resource "azurerm_subscription_template_deployment" "subscription_template_deplo
   tags                     = each.value.tags
   template_content         = each.value.template_content
   template_spec_version_id = each.value.template_spec_version_id
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
